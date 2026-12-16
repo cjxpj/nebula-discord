@@ -1,0 +1,224 @@
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px 24px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--nb-fg);background:var(--nb-bg-page)}
+  .card{max-width:820px;padding:20px 24px;background:var(--nb-bg);border:1px solid var(--nb-border);border-radius:10px}
+  h3{margin:0 0 18px;font-size:16px;font-weight:600}
+  .field{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+  .field>label{width:120px;padding-top:6px;text-align:right;color:var(--nb-fg-regular);flex-shrink:0}
+  .ctrl{flex:1;min-width:0}
+  input,select{width:100%;padding:8px 10px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-bg-overlay);color:var(--nb-fg);font:inherit;outline:none}
+  input:focus,select:focus{border-color:var(--nb-accent)}
+  .hint{margin-top:4px;font-size:12px;color:var(--nb-muted)}
+  .inline{display:flex;gap:8px;align-items:center}
+  .inline input{flex:1}
+  .btn{padding:7px 14px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-bg);color:var(--nb-fg);font:inherit;cursor:pointer;white-space:nowrap}
+  .btn.primary{border-color:var(--nb-accent);background:var(--nb-accent);color:#fff}
+  .btn.small{padding:4px 10px;font-size:12px}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+  .modes{display:flex;gap:8px}
+  .modes label{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--nb-border);border-radius:6px;cursor:pointer}
+  .modes input{width:auto}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:6px;background:var(--nb-bg-overlay);border:1px solid var(--nb-border);box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:99;display:none;max-width:90%}
+  .toast.err{color:var(--nb-danger)}
+  .hidden{display:none!important}
+  @media(max-width:700px){.field{flex-direction:column;gap:4px}.field>label{width:auto;padding-top:0;text-align:left}.actions .btn{flex:1}}
+</style>
+<div class="card">
+  <h3>Discord 机器人</h3>
+  <div class="field">
+    <label>启用</label>
+    <div class="ctrl"><label class="sw"><input id="open" type="checkbox" style="width:auto"> 开启机器人</label></div>
+  </div>
+  <div class="field">
+    <label>词库</label>
+    <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/discord"></div>
+  </div>
+  <div class="field">
+    <label>接入方式</label>
+    <div class="ctrl">
+      <div class="modes">
+        <label><input type="radio" name="mode" value="ws"> 网关长连接（WS）</label>
+        <label><input type="radio" name="mode" value="http"> HTTP 回调（Interactions）</label>
+      </div>
+      <div class="hint">二选一。WS 收普通消息；HTTP 收斜杠命令与按钮，需要公网 HTTPS 地址。</div>
+    </div>
+  </div>
+  <div class="field">
+    <label>Bot Token</label>
+    <div class="ctrl">
+      <input id="token" type="password" autocomplete="off">
+      <div class="hint">两种方式都必填：网关 IDENTIFY 与 REST 发送都用它。</div>
+    </div>
+  </div>
+  <div class="field">
+    <label>应用 ID</label>
+    <div class="ctrl">
+      <input id="appid" type="text" placeholder="Application ID，仅用于拼邀请链接">
+      <div class="hint" id="appidHint">HTTP 回调必填；仅用于拼邀请链接。</div>
+    </div>
+  </div>
+  <div class="field">
+    <label>公钥</label>
+    <div class="ctrl">
+      <input id="publickey" type="text" placeholder="Public Key，仅 HTTP 回调需要">
+      <div class="hint" id="pkHint">网关模式下不参与鉴权，可留空。</div>
+    </div>
+  </div>
+  <div class="field" id="pathRow">
+    <label>回调路径</label>
+    <div class="ctrl">
+      <div class="inline">
+        <input id="path" type="text" placeholder="/discord/interactions">
+        <button id="copyCallback" class="btn small" type="button">复制回调地址</button>
+      </div>
+      <input id="callbackUrl" type="text" readonly placeholder="填写回调路径后自动生成" style="margin-top:8px">
+      <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
+    </div>
+  </div>
+  <div class="field">
+    <label>邀请链接</label>
+    <div class="ctrl">
+      <div class="inline">
+        <input id="inviteUrl" type="text" readonly placeholder="填写应用 ID 后自动生成">
+        <button id="copyInvite" class="btn small" type="button">复制</button>
+      </div>
+    </div>
+  </div>
+  <div class="field" id="wsRows">
+    <label>网关意向</label>
+    <div class="ctrl"><input id="intents" type="text" placeholder="37377"></div>
+  </div>
+  <div class="field" id="gatewayRow">
+    <label>网关地址</label>
+    <div class="ctrl"><input id="gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
+  </div>
+  <div class="field">
+    <label>接口地址</label>
+    <div class="ctrl"><input id="api" type="text" placeholder="https://discord.com/api/v10"></div>
+  </div>
+  <div class="field">
+    <label>调试打印</label>
+    <div class="ctrl"><label class="sw"><input id="debug" type="checkbox" style="width:auto"> 开启调试打印</label></div>
+  </div>
+  <div class="actions">
+    <button id="sandbox" class="btn" type="button">沙箱测试</button>
+    <button id="save" class="btn primary" type="button">保存配置</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+(async function () {
+  const nebula = await window.__nebulaReady
+  const api = nebula.apiPost
+  const $ = (id) => document.getElementById(id)
+  let toastTimer
+  function toast(msg, isErr) {
+    const el = $('toast')
+    el.textContent = msg
+    el.className = 'toast' + (isErr ? ' err' : '')
+    el.style.display = 'block'
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
+  }
+  function mode() {
+    const m = document.querySelector('input[name="mode"]:checked')
+    return m ? m.value : 'ws'
+  }
+  function syncMode() {
+    const http = mode() === 'http'
+    $('pathRow').classList.toggle('hidden', !http)
+    $('wsRows').classList.toggle('hidden', http)
+    $('gatewayRow').classList.toggle('hidden', http)
+    $('appidHint').textContent = http ? 'HTTP 回调必填。' : '仅用于拼邀请链接，可留空。'
+    $('pkHint').textContent = http ? '用于校验 Discord 回调签名（Ed25519），只验入站请求。' : '网关模式下不参与鉴权，可留空。'
+    syncLinks()
+  }
+  function syncLinks() {
+    const appid = ($('appid').value || '').trim()
+    $('inviteUrl').value = appid
+      ? `https://discord.com/oauth2/authorize?client_id=${appid}&scope=bot%20applications.commands&permissions=99328`
+      : ''
+    const p = ($('path').value || '').trim()
+    $('callbackUrl').value = p ? window.location.origin + (p.startsWith('/') ? p : '/' + p) : ''
+  }
+  async function copy(text, msg) {
+    if (!text) return
+    try {
+      await navigator.clipboard.writeText(text)
+      toast(msg)
+    } catch (e) {
+      toast('复制失败，请手动选择复制', true)
+    }
+  }
+  async function load() {
+    try {
+      const data = await api({ type: 'get_discord' })
+      $('open').checked = Boolean(data.open)
+      $('dic').value = data.dic || 'private/bot/discord'
+      document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === (data.mode === 'http' ? 'http' : 'ws') })
+      $('token').value = data.token || ''
+      $('appid').value = data.appid || ''
+      $('publickey').value = data.publickey || ''
+      $('path').value = data.path || '/discord/interactions'
+      $('intents').value = data.intents || '37377'
+      $('gateway').value = data.gateway || ''
+      $('api').value = data.api || ''
+      $('debug').checked = Boolean(data.debug)
+      syncMode()
+    } catch (e) {
+      toast('获取 Discord 配置失败：' + (e?.message || e), true)
+    }
+  }
+  document.querySelectorAll('input[name="mode"]').forEach((r) => { r.onchange = syncMode })
+  $('appid').oninput = syncLinks
+  $('path').oninput = syncLinks
+  $('copyCallback').onclick = () => copy($('callbackUrl').value, '回调地址已复制')
+  $('copyInvite').onclick = () => copy($('inviteUrl').value, '邀请链接已复制')
+  $('save').onclick = async () => {
+    const token = ($('token').value || '').trim()
+    const appid = ($('appid').value || '').trim()
+    const publickey = ($('publickey').value || '').trim()
+    const path = ($('path').value || '').trim()
+    if (!token) return toast('Bot Token 不能为空', true)
+    if (mode() === 'http') {
+      if (!appid) return toast('HTTP 回调模式下应用 ID 不能为空', true)
+      if (!publickey) return toast('HTTP 回调模式下公钥不能为空', true)
+      if (!/^[0-9a-f]{64}$/i.test(publickey)) return toast('公钥应为 64 位十六进制（32 字节）', true)
+      if (!path) return toast('HTTP 回调模式下回调路径不能为空', true)
+    }
+    const btn = $('save')
+    btn.disabled = true
+    try {
+      await api({
+        type: 'save_discord',
+        data: {
+          open: $('open').checked,
+          dic: $('dic').value,
+          mode: mode(),
+          token,
+          appid,
+          publickey,
+          path,
+          intents: $('intents').value,
+          gateway: $('gateway').value,
+          api: $('api').value,
+          debug: $('debug').checked,
+        },
+      })
+      toast('配置已保存，重载后生效')
+    } catch (e) {
+      toast('保存配置失败：' + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+    }
+  }
+  $('sandbox').onclick = () => {
+    const dic = ($('dic').value || '').trim()
+    if (!dic) return toast('请先填写词库路径', true)
+    if (nebula.openSandbox) nebula.openSandbox({ section: dic.replace(/^\/+|\/+$/g, '') || 'discord', dic, bot_name: 'Discord机器人' }, 'discord')
+  }
+  await load()
+})()
+</script>

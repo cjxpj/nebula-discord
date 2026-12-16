@@ -1,0 +1,8 @@
+{
+  "title": "Discord",
+  "icon": "Robot",
+  "group": "设置",
+  "parent": "对接机器人",
+  "order": 8,
+  "page": "index.html"
+}
