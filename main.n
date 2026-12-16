@@ -50,7 +50,6 @@ $机.注册 discord Discord %开% %库目录%/main.n$
     $事.监听 discord_status %库目录%/入口/面板.n 状态$
     $事.监听 discord_bot_send %库目录%/入口/面板.n 发送$
     $事.监听 discord_sandbox_run %库目录%/入口/面板.n 沙箱$
-如果尾
 
 // 面板「保存配置 / 重载」回调（由 `$机.注册` 以本文件执行）：按新配置重连。
 [函数]重载
