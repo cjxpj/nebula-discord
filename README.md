@@ -2,7 +2,7 @@
 
 两种接入方式二选一：网关长连接收普通消息，或 HTTP 回调（interactions）收斜杠命令；两者都执行用户词库。
 
-- 版本：3.2.2
+- 版本：3.3.0
 - 适配版本：6（引擎词库 API 代次；不一致会提示更新库或引擎）
 - 地址：`github.com/cjxpj/nebula-discord`
 
@@ -12,37 +12,54 @@
 $引入 discord机器人$
 ```
 
-`[f]初始化` 声明连接状态；`[广播函数]服务器启动` 在 `启用` 为 `true` 时按 `接入方式` 建立网关连接或挂载 HTTP 回调，并登记面板事件。
+像 QQ官方机器人 一样支持多开：`[f]初始化` 按配置节（`Discord` / `Discord2` / `Discord3` …）逐个启用账号，每个账号独立 WS / HTTP 回调 / 词库 / 状态 / 面板实例；面板「Discord」配置页以卡片列表管理，可添加、编辑、删除、单独启停和机器人测试。
 
 ## 配置
 
-`private/system/config/discord.yaml`：
+`private/system/config/discord.yaml` 按账号节分组（节名默认 `Discord`，续增 `Discord2`、`Discord3` …）：
 
 ```yaml
-启用: true
-词库: private/bot/discord
-接入方式: ws
-令牌: <Bot Token>
-APPID: <Application ID>
-公钥: <Public Key>
-回调路径: /discord/interactions
-调试打印: false
+Discord:
+  启用: true
+  词库: private/bot/discord
+  接入方式: ws
+  令牌: <Bot Token>
+  APPID: <Application ID>
+  公钥: <Public Key>
+  回调路径: /discord/interactions
+  网关意向: 37377
+  网关地址: wss://gateway.discord.gg/?v=10&encoding=json
+  接口地址: https://discord.com/api/v10
+  心跳间隔: 41250
+  调试打印: false
+  备注: 主账号
+Discord2:
+  启用: true
+  词库: private/bot/discord2
+  接入方式: http
+  令牌: <Bot Token>
+  APPID: <Application ID>
+  公钥: <Public Key>
+  回调路径: /discord/discord2
 ```
 
 | 键 | 含义 |
 | --- | --- |
-| `启用` | `true` 时按 `接入方式` 启动 |
-| `词库` | 用户词库目录，缺省 `private/bot/discord` |
+| `启用` | `true` 时按 `接入方式` 启动（该账号） |
+| `词库` | 账号用户词库目录，缺省按节名推导：`Discord` → `private/bot/discord`，`Discord2` → `private/bot/discord2` |
 | `接入方式` | `ws` 网关长连接（缺省）/ `http` HTTP 回调；二选一 |
 | `令牌` | Bot Token（开发者后台 Bot 页签的 Token，不是 OAuth 客户端密钥），两种方式都必填 |
 | `APPID` | Application ID，HTTP 回调必填；ws 模式下只用来拼邀请链接 |
 | `公钥` | Public Key（64 位十六进制），HTTP 回调必填，只用于验签 |
-| `回调路径` | HTTP 回调路径，缺省 `/discord/interactions` |
+| `回调路径` | HTTP 回调路径，`Discord` 缺省 `/discord/interactions`，其余节缺省 `/discord/<节名小写>`；多开时请保证各账号路径不同 |
 | `网关意向` | intents 位，缺省 `37377`（GUILDS + GUILD_MESSAGES + DIRECT_MESSAGES + MESSAGE_CONTENT），仅 ws |
 | `网关地址` | 自定义网关，缺省 `wss://gateway.discord.gg/?v=10&encoding=json`，仅 ws |
 | `接口地址` | REST 根，缺省 `https://discord.com/api/v10`；走代理或自建网关时改这里 |
 | `心跳间隔` | 初始心跳毫秒数，缺省 `41250`（HELLO 下发的间隔会覆盖它），仅 ws |
 | `调试打印` | 明细日志开关 |
+| `备注` | 面板卡片显示名，可留空 |
+
+面板保存配置后按节即时重载：只改动备注/词库等非连接项不会打断该账号连接；修改令牌、接入方式、回调路径或启用开关会即时生效。账号相关的全局变量 `%discord当前节%` 在执行账号词库时自动注入，裸名函数（`$发送` / `$回复` …）自动使用当前账号的实例。
 
 ### 两种接入方式
 
@@ -55,7 +72,7 @@ APPID: <Application ID>
 | 网络要求 | 出站 WebSocket | 入站公网 HTTPS，Discord 要求 3 秒内响应 |
 | 引擎路由 | 不注册 | 注册 `POST <回调路径>` → `%函数@交互%` |
 
-HTTP 回调目前实现：`PING` 回 `{"type":1}`；`APPLICATION_COMMAND` **先回 `type 5`（deferred）**，再用 `异步` 后台任务跑 `dic/*.n`、以交互 token `PATCH /webhooks/{APPID}/{token}/messages/@original` 补结果（只取第一条非空输出）。这样命令跑多久都不会撞 3 秒超时，用户看到的是「思考中」再变成正式回复。切换方式后路由不会自动注销（引擎没有注销接口），但 `交互.n` 会先判断 `接入方式`，非 `http` 一律 404。
+HTTP 回调目前实现：`PING` 回 `{"type":1}`；`APPLICATION_COMMAND` **先回 `type 5`（deferred）**，再用 `异步` 后台任务跑 `dic/*.n`、以交互 token `PATCH /webhooks/{APPID}/{token}/messages/@original` 补结果（只取第一条非空输出）。这样命令跑多久都不会撞 3 秒超时，用户看到的是「思考中」再变成正式回复。切换方式后路由不会自动注销（引擎没有注销接口），但 `交互.n` 会按请求路径反查账号节并检查该节 `接入方式=http` 且 `启用=true`，否则一律 404。
 
 ### HTTP 回调支持哪些交互
 
@@ -146,7 +163,7 @@ $成员 %discord当前服务器% %QQ%$
 $IMG 1$
 ```
 
-需要显式实例（固定配置 / 脱离分发）时再用类 `Discord`：`D:new $Discord$` 后 `$D.发送 …$`，方法签名与上面一致。
+需要显式实例（固定配置 / 脱离分发）时再用类 `Discord`：`D:new $Discord <节名>$`（省略节名取当前账号 / `Discord`）后 `$D.发送 …$`，方法签名与上面一致。
 
 单条超过 1900 字符会自动分段发送（最多 20 段）。
 

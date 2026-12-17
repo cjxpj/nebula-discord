@@ -9,54 +9,14 @@
   @keyframes floatB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(52px,-36px,0) scale(1.1)}}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
   @keyframes pop{0%{opacity:0;transform:scale(.86)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
-  @keyframes glow{0%,100%{box-shadow:0 10px 22px -10px #5865f2}50%{box-shadow:0 14px 30px -8px #8b5cf6}}
   @keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  @keyframes maskIn{from{opacity:0}to{opacity:1}}
+  @keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 currentColor;opacity:1}70%{box-shadow:0 0 0 6px transparent;opacity:.75}100%{box-shadow:0 0 0 0 transparent;opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .shell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
-  .head{display:flex;align-items:center;gap:12px;padding:2px 2px 0}
-  .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#5865f2,#8b5cf6);animation:pop .5s .05s cubic-bezier(.22,1.4,.36,1) both,glow 3.6s 1s ease-in-out infinite}
-  .head-text h3{margin:0;font-size:17px;font-weight:650;letter-spacing:.2px}
-  .head-text p{margin:1px 0 0;font-size:12px;color:var(--nb-muted)}
-  .board{flex:1;display:flex;flex-direction:column;gap:16px}
-  .grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-content:start}
-  .field{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 16px;border-radius:13px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px -22px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
-  .field:nth-child(1){animation-delay:.04s}
-  .field:nth-child(2){animation-delay:.08s}
-  .field:nth-child(3){animation-delay:.12s}
-  .field:nth-child(4){animation-delay:.16s}
-  .field:nth-child(5){animation-delay:.2s}
-  .field:nth-child(6){animation-delay:.24s}
-  .field:nth-child(7){animation-delay:.28s}
-  .field:nth-child(8){animation-delay:.32s}
-  .field:nth-child(9){animation-delay:.36s}
-  .field:nth-child(10){animation-delay:.4s}
-  .field:nth-child(11){animation-delay:.44s}
-  .field:nth-child(n+12){animation-delay:.48s}
-  .field:hover,.field:focus-within{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(0,0,0,.32)}
-  .field>label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.2px}
-  .field>label::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
-  .wide{grid-column:1/-1}
-  .ctrl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-  input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;outline:none;transition:background .2s,border-color .2s,box-shadow .2s}
-  input::placeholder{color:var(--nb-muted);opacity:.75}
-  input[type=text]:hover,input[type=password]:hover{border-color:var(--nb-border)}
-  input[type=text]:focus,input[type=password]:focus{background:var(--nb-bg-overlay);border-color:var(--nb-accent);box-shadow:0 0 0 3px rgba(64,158,255,.16)}
-  .hint{margin-top:2px;font-size:12px;color:var(--nb-muted)}
-  .sub{margin-top:8px}
-  .inline{display:flex;gap:8px;align-items:center}
-  .inline input{flex:1;min-width:0}
-  .sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-size:13.5px;width:fit-content}
-  .sw input{appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;margin:0;padding:0;border:0;border-radius:999px;background:var(--nb-border);position:relative;cursor:pointer;transition:background .25s;outline:none}
-  .sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
-  .sw input:checked{background:var(--nb-accent)}
-  .sw input:checked::after{transform:translateX(18px)}
-  .sw input:focus-visible{box-shadow:0 0 0 3px rgba(64,158,255,.2)}
-  .modes{display:flex;gap:10px;flex-wrap:wrap}
-  .modes label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:var(--nb-fill);cursor:pointer;font-size:13.5px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-  .modes label:hover{transform:translateY(-1px)}
-  .modes input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border-radius:50%;background:var(--nb-bg-overlay);box-shadow:inset 0 0 0 1.5px var(--nb-border);transition:box-shadow .2s,background .2s;cursor:pointer;flex:none}
-  .modes input:checked{box-shadow:inset 0 0 0 5px var(--nb-accent)}
-  .modes label:has(input:checked){background:rgba(88,101,242,.14);color:var(--nb-accent);box-shadow:0 8px 18px -12px var(--nb-accent)}
-  .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:auto;padding-top:2px;animation:rise .45s .34s both}
+  .head{display:flex;align-items:center;gap:12px;padding:2px 2px 0;flex-wrap:wrap}
+  .tools{margin-left:auto;display:flex;align-items:center;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:0;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,opacity .2s}
   .btn:hover:not(:disabled){transform:translateY(-1px);background:var(--nb-border);box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
   .btn.primary{border:0;background:var(--nb-accent);color:#fff;box-shadow:0 8px 18px -10px var(--nb-accent)}
@@ -65,106 +25,130 @@
   .btn.primary:hover:not(:disabled)::before{transform:translateX(120%)}
   .btn:active:not(:disabled){transform:translateY(0) scale(.97)}
   .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-  .btn.small{padding:8px 12px;font-size:12px;border-radius:8px;flex:none}
+  .btn.small{padding:6px 12px;font-size:12px;border-radius:8px}
+  .btn.danger{background:rgba(245,108,108,.12);color:var(--nb-danger)}
+  .btn.danger:hover:not(:disabled){background:rgba(245,108,108,.2);box-shadow:none}
+  .btn .ico{width:14px;height:14px;transition:transform .3s}
+  .btn.loading .ico{animation:spin .8s linear infinite}
+  .list{flex:1;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start}
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:240px;padding:48px 0;text-align:center;color:var(--nb-muted);animation:rise .45s .1s both}
+  .empty svg{opacity:.45;animation:pop .5s .15s cubic-bezier(.22,1.4,.36,1) both}
+  .inst{flex:1 1 340px;min-width:280px;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px -22px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,opacity .25s;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+  .inst:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(0,0,0,.4)}
+  .inst.off{opacity:.78}
+  .inst.off:hover{opacity:1}
+  .inst-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--nb-fill);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-weight:600;color:var(--nb-muted);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .inst:hover .avatar{transform:scale(1.08)}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .inst-main{flex:1;min-width:120px}
+  .inst-name{font-weight:600;word-break:break-all}
+  .inst-sub{font-size:12px;color:var(--nb-muted)}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:10px;background:var(--nb-fill);color:var(--nb-muted)}
+  .status.on{color:var(--nb-success);background:rgba(103,194,58,.15)}
+  .status.warn{color:var(--nb-warning);background:rgba(230,162,60,.15)}
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .status.on .dot{animation:pulse 1.8s ease-out infinite}
+  .ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .ops .sw{margin-left:auto}
+  .sw{position:relative;display:inline-flex;cursor:pointer;user-select:none;flex:none}
+  .sw input{position:absolute;opacity:0;width:0;height:0}
+  .track{position:relative;display:block;width:50px;height:24px;border-radius:12px;background:var(--nb-muted);transition:background .25s;cursor:pointer;user-select:none}
+  .thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+  .txt{position:absolute;top:0;line-height:24px;font-size:11px;font-weight:500;color:#fff;transition:opacity .2s}
+  .t-on{left:6px;opacity:0}
+  .t-off{right:5px;opacity:1}
+  .sw input:checked + .track{background:var(--nb-accent)}
+  .sw input:checked + .track .thumb{transform:translateX(26px)}
+  .sw input:checked + .track .t-on{opacity:1}
+  .sw input:checked + .track .t-off{opacity:0}
+  .sw input:focus-visible + .track{box-shadow:0 0 0 3px rgba(64,158,255,.2)}
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;z-index:20;padding:24px 12px;overflow:auto}
+  .mask.show{display:flex;animation:maskIn .22s ease both}
+  .dialog{width:min(760px,100%);background:var(--nb-bg);border-radius:16px;padding:20px 24px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);animation:popIn .32s cubic-bezier(.22,1.3,.36,1) both}
+  .dialog h3{margin:0 0 14px;font-size:16px}
+  .sec-title{margin:16px 0 10px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.3px;display:flex;align-items:center;gap:7px}
+  .sec-title::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1/-1}
+  .field>label{font-size:12.5px;font-weight:600;color:var(--nb-fg-regular)}
+  input[type=text],input[type=password],input[type=number]{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;outline:none;transition:background .2s,border-color .2s,box-shadow .2s}
+  input::placeholder{color:var(--nb-muted);opacity:.75}
+  input[type=text]:hover,input[type=password]:hover,input[type=number]:hover{border-color:var(--nb-border)}
+  input[type=text]:focus,input[type=password]:focus,input[type=number]:focus{background:var(--nb-bg-overlay);border-color:var(--nb-accent);box-shadow:0 0 0 3px rgba(64,158,255,.16)}
+  input[readonly]{opacity:.85;cursor:default}
+  .hint{font-size:12px;color:var(--nb-muted)}
+  .inline{display:flex;gap:8px;align-items:center}
+  .inline input{flex:1;min-width:0}
+  .modes{display:flex;gap:16px;flex-wrap:wrap;align-items:center;min-height:40px}
+  .modes label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px;color:var(--nb-fg-regular);transition:color .2s}
+  .modes label:hover{color:var(--nb-fg)}
+  .modes input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border-radius:50%;background:var(--nb-bg-overlay);box-shadow:inset 0 0 0 1.5px var(--nb-border);transition:box-shadow .2s,background .2s;cursor:pointer;flex:none}
+  .modes input:checked{box-shadow:inset 0 0 0 5px var(--nb-accent)}
+  .modes label:has(input:checked){color:var(--nb-accent);font-weight:600}
+  .dialog-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:9px 18px;border-radius:10px;background:var(--nb-bg-overlay);box-shadow:0 12px 32px -12px rgba(0,0,0,.35);z-index:99;display:none;max-width:90%;animation:toastIn .28s cubic-bezier(.22,1,.36,1)}
   .toast.err{color:var(--nb-danger)}
-  .hidden{display:none!important}
-  @media(max-width:700px){body{padding:14px}.actions .btn{flex:1}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}body{padding:14px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <div class="orb a"></div>
 <div class="orb b"></div>
 <div class="shell">
   <div class="head">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4.5M8.5 12.5h.01M15.5 12.5h.01M9.5 15.8h5"/></svg>
-    </div>
-    <div class="head-text">
-      <h3>Discord 机器人</h3>
-      <p>网关长连接 / HTTP 回调配置</p>
+    <div class="tools">
+      <button id="refresh" class="btn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        刷新
+      </button>
+      <button id="add" class="btn primary" type="button">添加</button>
     </div>
   </div>
-  <div class="board">
+  <div id="list" class="list"></div>
+</div>
+<div id="mask" class="mask">
+  <div class="dialog">
+    <h3 id="dlgTitle">编辑配置</h3>
+    <div class="sec-title">基础信息</div>
     <div class="grid">
-      <div class="field">
-        <label>启用</label>
-        <div class="ctrl"><label class="sw"><input id="open" type="checkbox"><span>开启机器人</span></label></div>
-      </div>
-      <div class="field">
-        <label>词库</label>
-        <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/discord"></div>
-      </div>
-      <div class="field">
-        <label>调试打印</label>
-        <div class="ctrl"><label class="sw"><input id="debug" type="checkbox"><span>开启调试打印</span></label></div>
-      </div>
-      <div class="field wide">
-        <label>接入方式</label>
-        <div class="ctrl">
-          <div class="modes">
-            <label><input type="radio" name="mode" value="ws"> 网关长连接（WS）</label>
-            <label><input type="radio" name="mode" value="http"> HTTP 回调（Interactions）</label>
-          </div>
-          <div class="hint">二选一。WS 收普通消息；HTTP 收斜杠命令与按钮，需要公网 HTTPS 地址。</div>
+      <div class="field full"><label>备注名</label><input id="f_remark" type="text" placeholder="可选，留空时显示 APPID，上线后显示机器人名字"></div>
+      <div class="field"><label>词库</label><input id="f_dic" type="text" placeholder="例如 private/bot/discord"></div>
+      <div class="field"><label>接入方式</label>
+        <div class="modes">
+          <label><input type="radio" name="f_mode" value="ws"> 网关长连接（WS）</label>
+          <label><input type="radio" name="f_mode" value="http"> HTTP 回调</label>
         </div>
-      </div>
-      <div class="field">
-        <label>Bot Token</label>
-        <div class="ctrl">
-          <input id="token" type="password" autocomplete="off">
-          <div class="hint">两种方式都必填：网关 IDENTIFY 与 REST 发送都用它。</div>
-        </div>
-      </div>
-      <div class="field">
-        <label>应用 ID</label>
-        <div class="ctrl">
-          <input id="appid" type="text" placeholder="Application ID，仅用于拼邀请链接">
-          <div class="hint" id="appidHint">HTTP 回调必填；仅用于拼邀请链接。</div>
-        </div>
-      </div>
-      <div class="field">
-        <label>公钥</label>
-        <div class="ctrl">
-          <input id="publickey" type="text" placeholder="Public Key，仅 HTTP 回调需要">
-          <div class="hint" id="pkHint">网关模式下不参与鉴权，可留空。</div>
-        </div>
-      </div>
-      <div class="field wide" id="pathRow">
-        <label>回调路径</label>
-        <div class="ctrl">
-          <div class="inline">
-            <input id="path" type="text" placeholder="/discord/interactions">
-            <button id="copyCallback" class="btn small" type="button">复制回调地址</button>
-          </div>
-          <input id="callbackUrl" class="sub" type="text" readonly placeholder="填写回调路径后自动生成">
-          <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
-        </div>
-      </div>
-      <div class="field wide">
-        <label>邀请链接</label>
-        <div class="ctrl">
-          <div class="inline">
-            <input id="inviteUrl" type="text" readonly placeholder="填写应用 ID 后自动生成">
-            <button id="copyInvite" class="btn small" type="button">复制</button>
-          </div>
-        </div>
-      </div>
-      <div class="field" id="wsRows">
-        <label>网关意向</label>
-        <div class="ctrl"><input id="intents" type="text" placeholder="37377"></div>
-      </div>
-      <div class="field" id="gatewayRow">
-        <label>网关地址</label>
-        <div class="ctrl"><input id="gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
-      </div>
-      <div class="field">
-        <label>接口地址</label>
-        <div class="ctrl"><input id="api" type="text" placeholder="https://discord.com/api/v10"></div>
       </div>
     </div>
-    <div class="actions">
-      <button id="sandbox" class="btn" type="button">沙箱测试</button>
-      <button id="save" class="btn primary" type="button">保存配置</button>
+    <div class="sec-title">连接配置</div>
+    <div class="grid">
+      <div class="field"><label>APPID</label><input id="f_appid" type="text" placeholder="Application ID"></div>
+      <div class="field"><label>令牌</label><input id="f_token" type="password" autocomplete="off" placeholder="Bot Token"></div>
+      <div class="field"><label>公钥</label><input id="f_publickey" type="text" placeholder="HTTP 回调验签用（64 位十六进制）"></div>
+      <div class="field"><label>回调路径</label><input id="f_path" type="text" placeholder="/discord/interactions"></div>
+      <div class="field full"><label>回调地址</label>
+        <div class="inline">
+          <input id="f_callbackUrl" type="text" readonly placeholder="填写回调路径后自动生成">
+          <button id="copyCallback" class="btn small" type="button">复制</button>
+        </div>
+        <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
+      </div>
+    </div>
+    <div class="sec-title">高级设置</div>
+    <div class="grid">
+      <div class="field"><label>网关意向</label><input id="f_intents" type="text" placeholder="37377"></div>
+      <div class="field"><label>心跳间隔（毫秒）</label><input id="f_heartbeat" type="number" placeholder="41250"></div>
+      <div class="field full"><label>网关地址</label><input id="f_gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
+      <div class="field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://discord.com/api/v10"></div>
+    </div>
+    <div class="sec-title">功能开关</div>
+    <div class="grid">
+      <div class="field"><label>调试打印</label><div class="ctrl"><label class="sw"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
+    </div>
+    <div class="dialog-foot">
+      <button id="cancel" class="btn" type="button">取消</button>
+      <button id="confirm" class="btn primary" type="button">确定</button>
     </div>
   </div>
 </div>
@@ -183,103 +167,319 @@
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
   }
-  function mode() {
-    const m = document.querySelector('input[name="mode"]:checked')
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  }
+  function titleOf(inst) { return inst.remark || inst.appid || `实例 ${inst.section}` }
+  function defaultPath(section) {
+    if (!section || section === 'Discord') return '/discord/interactions'
+    return '/discord/' + String(section).toLowerCase()
+  }
+  function connText(inst) {
+    if (!inst.open) return '未启用'
+    if (inst.mode === 'http') return (inst.token && inst.appid && inst.publickey) ? 'HTTP 回调' : '回调配置不完整'
+    return inst.connected ? '已连接' : '未连接'
+  }
+  function connClass(inst) {
+    if (!inst.open) return ''
+    if (inst.mode === 'http') return (inst.token && inst.appid && inst.publickey) ? 'on' : 'warn'
+    return inst.connected ? 'on' : 'warn'
+  }
+  function pageOrigin() {
+    const ok = (v) => typeof v === 'string' && v && v !== 'null'
+    try { if (ok(window.origin)) return window.origin } catch (e) {}
+    try { if (window.parent && window.parent !== window && ok(window.parent.location.origin)) return window.parent.location.origin } catch (e) {}
+    try { if (ok(window.location.origin)) return window.location.origin } catch (e) {}
+    return ''
+  }
+  let instances = []
+  let loadFailed = false
+  const saving = {}
+  let dialogMode = 'edit'
+  let editingSection = ''
+  let dialogOpen = false
+  function render() {
+    const list = $('list')
+    if (loadFailed) {
+      list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span>配置加载失败，请检查后端服务是否正常运行</span></div>'
+      return
+    }
+    if (!instances.length) {
+      list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4.5M8.5 12.5h.01M15.5 12.5h.01M9.5 15.8h5"/></svg><span>还没有机器人呢~ 快去点击右上角「添加」吧！</span></div>'
+      return
+    }
+    list.innerHTML = instances.map((inst, idx) => {
+      const name = inst.bot_name || titleOf(inst)
+      const avatar = inst.bot_avatar
+        ? `<img src="${esc(inst.bot_avatar)}" alt="">`
+        : esc((name || '?').slice(0, 1))
+      const sub = inst.bot_name ? `<div class="inst-sub">${esc(inst.remark || inst.appid || inst.section)}</div>` : ''
+      const delay = Math.min(idx, 10) * 45 + 60
+      return `<div class="inst ${inst.open ? '' : 'off'}" data-idx="${idx}" style="animation-delay:${delay}ms">
+        <div class="inst-head">
+          <div class="avatar">${avatar}</div>
+          <div class="inst-main">
+            <div class="inst-name" title="${esc(name)}">${esc(name)}</div>
+            ${sub}
+          </div>
+          <span class="status ${connClass(inst)}"><span class="dot"></span>${connText(inst)}</span>
+        </div>
+        <div class="ops">
+          <button class="btn small" data-act="edit">编辑配置</button>
+          <button class="btn small" data-act="sandbox">机器人测试</button>
+          <button class="btn small danger" data-act="del">删除</button>
+          <label class="sw"><input type="checkbox" data-act="open" ${inst.open ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+        </div>
+      </div>`
+    }).join('')
+  }
+  function normalize(raw) {
+    const c = raw.config || raw || {}
+    return {
+      section: raw.section,
+      open: Boolean(c.open),
+      dic: c.dic || '',
+      mode: c.mode === 'http' ? 'http' : 'ws',
+      token: c.token || '',
+      appid: c.appid || '',
+      publickey: c.publickey || '',
+      path: c.path || '',
+      intents: c.intents || '37377',
+      gateway: c.gateway || '',
+      api: c.api || '',
+      heartbeat: Number(c.heartbeat) || 41250,
+      debug: Boolean(c.debug),
+      remark: c.remark || '',
+      bot_name: c.bot_name || '',
+      bot_avatar: c.bot_avatar || '',
+      connected: Boolean(c.connected),
+      last_error: c.last_error || '',
+    }
+  }
+  async function loadConfig() {
+    $('refresh').classList.add('loading')
+    try {
+      const data = await api({ type: 'get_discord_list' })
+      instances = (data.instances || []).map(normalize)
+      loadFailed = false
+      render()
+    } catch (e) {
+      loadFailed = true
+      render()
+      toast('获取 Discord 配置失败：' + (e?.message || e), true)
+    } finally {
+      $('refresh').classList.remove('loading')
+    }
+  }
+  async function refreshStatus() {
+    if (loadFailed || dialogOpen) return
+    try {
+      const data = await api({ type: 'get_discord_list' })
+      const bySection = {}
+      ;(data.instances || []).forEach((item) => { bySection[item.section] = item.config || {} })
+      let changed = false
+      instances.forEach((inst) => {
+        const c = bySection[inst.section]
+        if (c) {
+          const connected = Boolean(c.connected)
+          const botName = c.bot_name || ''
+          const botAvatar = c.bot_avatar || ''
+          const lastError = c.last_error || ''
+          if (inst.connected !== connected || inst.bot_name !== botName || inst.bot_avatar !== botAvatar || inst.last_error !== lastError) changed = true
+          inst.connected = connected
+          inst.bot_name = botName
+          inst.bot_avatar = botAvatar
+          inst.last_error = lastError
+        }
+      })
+      if (changed) render()
+    } catch (e) {}
+  }
+  function configOf(inst) {
+    return {
+      open: inst.open, dic: inst.dic, mode: inst.mode, token: inst.token,
+      appid: inst.appid, publickey: inst.publickey, path: inst.path,
+      intents: String(inst.intents || '37377'), gateway: inst.gateway || '',
+      api: inst.api || '', heartbeat: Number(inst.heartbeat) || 41250,
+      debug: inst.debug, remark: inst.remark || '',
+    }
+  }
+  async function saveInstance(inst, silent) {
+    if (loadFailed) return false
+    if (inst.open && !inst.token) { toast('Bot Token 不能为空', true); return false }
+    if (inst.open && inst.mode === 'http') {
+      if (!inst.appid) { toast('HTTP 回调模式下应用 ID 不能为空', true); return false }
+      if (!inst.publickey) { toast('HTTP 回调模式下公钥不能为空', true); return false }
+      if (!/^[0-9a-f]{64}$/i.test(inst.publickey)) { toast('公钥应为 64 位十六进制（32 字节）', true); return false }
+    }
+    const remark = (inst.remark || '').trim()
+    inst.remark = remark
+    if (remark && instances.some((i) => i !== inst && (i.remark || '').trim() === remark)) {
+      toast(`备注名 "${remark}" 已被使用`, true)
+      return false
+    }
+    saving[inst.section] = true
+    try {
+      await api({ type: 'save_discord', data: { section: inst.section, config: configOf(inst) } })
+      if (!silent) toast(`${titleOf(inst)} 已保存`)
+      return true
+    } catch (e) {
+      if (!silent) toast('保存失败：' + (e?.message || e), true)
+      return false
+    } finally {
+      saving[inst.section] = false
+    }
+  }
+  async function onOpenChange(inst, checked) {
+    inst.open = checked
+    const ok = await saveInstance(inst, true)
+    if (!ok) {
+      inst.open = !checked
+      render()
+    } else render()
+  }
+  function currentMode() {
+    const m = document.querySelector('input[name="f_mode"]:checked')
     return m ? m.value : 'ws'
   }
-  function syncMode() {
-    const http = mode() === 'http'
-    $('pathRow').classList.toggle('hidden', !http)
-    $('wsRows').classList.toggle('hidden', http)
-    $('gatewayRow').classList.toggle('hidden', http)
-    $('appidHint').textContent = http ? 'HTTP 回调必填。' : '仅用于拼邀请链接，可留空。'
-    $('pkHint').textContent = http ? '用于校验 Discord 回调签名（Ed25519），只验入站请求。' : '网关模式下不参与鉴权，可留空。'
-    syncLinks()
+  function syncCallbackUrl() {
+    const path = ($('f_path').value || '').trim() || defaultPath(editingSection)
+    const p = path.startsWith('/') ? path : '/' + path
+    $('f_callbackUrl').value = pageOrigin() + p
   }
-  function syncLinks() {
-    const appid = ($('appid').value || '').trim()
-    $('inviteUrl').value = appid
-      ? `https://discord.com/oauth2/authorize?client_id=${appid}&scope=bot%20applications.commands&permissions=99328`
-      : ''
-    const p = ($('path').value || '').trim()
-    $('callbackUrl').value = p ? window.location.origin + (p.startsWith('/') ? p : '/' + p) : ''
+  function openDialog(mode, inst) {
+    dialogMode = mode
+    dialogOpen = true
+    editingSection = inst ? inst.section : 'Discord'
+    $('dlgTitle').textContent = mode === 'add' ? '添加' : `编辑配置 - ${inst ? titleOf(inst) : ''}`
+    const f = inst || { dic: '', mode: 'ws', appid: '', token: '', publickey: '', path: '', intents: '37377', gateway: '', api: '', heartbeat: 41250, debug: false, remark: '' }
+    $('f_remark').value = f.remark || ''
+    $('f_dic').value = f.dic || ''
+    document.querySelectorAll('input[name="f_mode"]').forEach((r) => { r.checked = r.value === (f.mode === 'http' ? 'http' : 'ws') })
+    $('f_appid').value = f.appid || ''
+    $('f_token').value = f.token || ''
+    $('f_publickey').value = f.publickey || ''
+    $('f_path').value = f.path || ''
+    $('f_intents').value = f.intents || '37377'
+    $('f_heartbeat').value = Number(f.heartbeat) || 41250
+    $('f_gateway').value = f.gateway || ''
+    $('f_api').value = f.api || ''
+    $('f_debug').checked = Boolean(f.debug)
+    syncCallbackUrl()
+    $('mask').classList.add('show')
   }
-  async function copy(text, msg) {
-    if (!text) return
-    try {
-      await navigator.clipboard.writeText(text)
-      toast(msg)
-    } catch (e) {
-      toast('复制失败，请手动选择复制', true)
+  function closeDialog() {
+    dialogOpen = false
+    $('mask').classList.remove('show')
+  }
+  function readDialog() {
+    return {
+      remark: $('f_remark').value.trim(),
+      dic: $('f_dic').value.trim(),
+      mode: currentMode(),
+      appid: $('f_appid').value.trim(),
+      token: $('f_token').value.trim(),
+      publickey: $('f_publickey').value.trim(),
+      path: $('f_path').value.trim(),
+      intents: $('f_intents').value.trim() || '37377',
+      heartbeat: Number($('f_heartbeat').value) || 41250,
+      gateway: $('f_gateway').value.trim(),
+      api: $('f_api').value.trim(),
+      debug: $('f_debug').checked,
     }
   }
-  async function load() {
-    try {
-      const data = await api({ type: 'get_discord' })
-      $('open').checked = Boolean(data.open)
-      $('dic').value = data.dic || 'private/bot/discord'
-      document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === (data.mode === 'http' ? 'http' : 'ws') })
-      $('token').value = data.token || ''
-      $('appid').value = data.appid || ''
-      $('publickey').value = data.publickey || ''
-      $('path').value = data.path || '/discord/interactions'
-      $('intents').value = data.intents || '37377'
-      $('gateway').value = data.gateway || ''
-      $('api').value = data.api || ''
-      $('debug').checked = Boolean(data.debug)
-      syncMode()
-    } catch (e) {
-      toast('获取 Discord 配置失败：' + (e?.message || e), true)
+  async function confirmDialog() {
+    const f = readDialog()
+    if (f.remark && instances.some((i) => (dialogMode === 'add' || i.section !== editingSection) && (i.remark || '').trim() === f.remark)) {
+      toast(`备注名 "${f.remark}" 已被使用`, true)
+      return
     }
-  }
-  document.querySelectorAll('input[name="mode"]').forEach((r) => { r.onchange = syncMode })
-  $('appid').oninput = syncLinks
-  $('path').oninput = syncLinks
-  $('copyCallback').onclick = () => copy($('callbackUrl').value, '回调地址已复制')
-  $('copyInvite').onclick = () => copy($('inviteUrl').value, '邀请链接已复制')
-  $('save').onclick = async () => {
-    const token = ($('token').value || '').trim()
-    const appid = ($('appid').value || '').trim()
-    const publickey = ($('publickey').value || '').trim()
-    const path = ($('path').value || '').trim()
-    if (!token) return toast('Bot Token 不能为空', true)
-    if (mode() === 'http') {
-      if (!appid) return toast('HTTP 回调模式下应用 ID 不能为空', true)
-      if (!publickey) return toast('HTTP 回调模式下公钥不能为空', true)
-      if (!/^[0-9a-f]{64}$/i.test(publickey)) return toast('公钥应为 64 位十六进制（32 字节）', true)
-      if (!path) return toast('HTTP 回调模式下回调路径不能为空', true)
-    }
-    const btn = $('save')
+    const btn = $('confirm')
     btn.disabled = true
     try {
-      await api({
-        type: 'save_discord',
-        data: {
-          open: $('open').checked,
-          dic: $('dic').value,
-          mode: mode(),
-          token,
-          appid,
-          publickey,
-          path,
-          intents: $('intents').value,
-          gateway: $('gateway').value,
-          api: $('api').value,
-          debug: $('debug').checked,
-        },
-      })
-      toast('配置已保存，重载后生效')
+      if (dialogMode === 'add') {
+        const data = await api({ type: 'add_discord' })
+        const section = data.section
+        await api({ type: 'save_discord', data: { section, config: { ...configOf({ ...f, open: false }), open: false } } })
+        instances.push({ section, open: false, ...f, connected: false, bot_name: '', bot_avatar: '', last_error: '' })
+        render()
+        toast('新实例已添加')
+      } else {
+        const inst = instances.find((x) => x.section === editingSection)
+        if (!inst) return closeDialog()
+        Object.assign(inst, f)
+        const ok = await saveInstance(inst, false)
+        if (!ok) return
+        render()
+      }
+      closeDialog()
     } catch (e) {
-      toast('保存配置失败：' + (e?.message || e), true)
+      toast((dialogMode === 'add' ? '添加实例失败：' : '保存失败：') + (e?.message || e), true)
     } finally {
       btn.disabled = false
     }
   }
-  $('sandbox').onclick = () => {
-    const dic = ($('dic').value || '').trim()
-    if (!dic) return toast('请先填写词库路径', true)
-    if (nebula.openSandbox) nebula.openSandbox({ section: dic.replace(/^\/+|\/+$/g, '') || 'discord', dic, bot_name: 'Discord机器人' }, 'discord')
+  $('list').onclick = async (ev) => {
+    const card = ev.target.closest('.inst')
+    if (!card) return
+    const idx = Number(card.dataset.idx)
+    const inst = instances[idx]
+    const act = ev.target.dataset.act
+    if (act === 'edit') openDialog('edit', inst)
+    else if (act === 'sandbox') {
+      const dic = (inst.dic || '').trim()
+      if (!dic) return toast('请先填写词库路径', true)
+      if (nebula.openSandbox) nebula.openSandbox({ section: inst.section, dic, bot_name: inst.bot_name || inst.remark || '', bot_avatar: inst.bot_avatar || '', remark: inst.remark || '', appid: inst.appid || '' }, 'discord')
+    } else if (act === 'del') {
+      if (!confirm(`确定删除「${titleOf(inst)}」？`)) return
+      try {
+        await api({ type: 'del_discord', data: { section: inst.section } })
+        instances.splice(idx, 1)
+        render()
+        toast('已删除')
+        if (!instances.length) loadConfig()
+      } catch (e) {
+        toast('删除失败：' + (e?.message || e), true)
+      }
+    }
   }
-  await load()
+  $('list').onchange = (ev) => {
+    if (ev.target.dataset.act !== 'open') return
+    const card = ev.target.closest('.inst')
+    if (!card) return
+    const inst = instances[Number(card.dataset.idx)]
+    onOpenChange(inst, ev.target.checked)
+  }
+  $('add').onclick = () => {
+    let max = 0
+    instances.forEach((inst) => {
+      const m = /^Discord(\d*)$/.exec(inst.section || '')
+      if (!m) return
+      const n = m[1] ? Number(m[1]) : 1
+      if (n > max) max = n
+    })
+    const suffix = max + 1 === 1 ? '' : String(max + 1)
+    const section = 'Discord' + suffix
+    openDialog('add', { section, dic: `private/bot/discord${suffix}`, mode: 'ws', path: defaultPath(section), intents: '37377', heartbeat: 41250 })
+  }
+  $('refresh').onclick = loadConfig
+  $('cancel').onclick = closeDialog
+  $('confirm').onclick = confirmDialog
+  $('mask').onclick = (ev) => { if (ev.target === $('mask')) closeDialog() }
+  $('f_path').oninput = syncCallbackUrl
+  $('copyCallback').onclick = async () => {
+    const val = $('f_callbackUrl').value
+    if (!val) return
+    try { await navigator.clipboard.writeText(val); toast('回调地址已复制') } catch (e) { toast('复制失败，请手动选择复制', true) }
+  }
+  document.querySelectorAll('input[name="f_mode"]').forEach((r) => {
+    r.onchange = () => {
+      const http = currentMode() === 'http'
+      $('f_path').parentElement.classList.toggle('hidden', false)
+      $('f_publickey').placeholder = http ? 'HTTP 回调必填：64 位十六进制公钥' : 'HTTP 回调验签用（可留空）'
+    }
+  })
+  await loadConfig()
+  setInterval(refreshStatus, 5000)
 })()
 </script>
