@@ -6,14 +6,6 @@ $引入 @/状态$
 // 这样网关会话、面板事件、沙箱三条链路拿到的是同一份配置，不依赖变量注入。
 // 无正文的写请求统一带占位体 `0`：`$...$` 实参不能是空串，Discord 会忽略这些请求的正文。
 
-// 设置账号节：空白时回退默认 Discord。
-[函数:Discord]设置节 节
-节:$去除左右 %节%$
-如果:%节%==
-    节:Discord
-如果尾
-_自身_.节:%节%
-
 // 构造：绑定账号节（空则回退默认 Discord）。
 [函数:Discord]new 节
 节:$去除左右 %节%$
@@ -56,20 +48,30 @@ $沙箱开 %_自身_.节%$
 域:$Discord.根$
 址:%域%%径%
 头:$Discord.头$
+A:$创建访问 %址%$
+代:$读配置 private/system/config/discord.yaml %_自身_.节%.代理$
+如果:%代%!=
+    $A.设置代理 %代%$
+如果尾
+$A.设置头部 %头%$
 匹配:%法%
     如果是:GET
-        返回 $访问 %址% %头%$
+        $A.切换GET$
     如果是:POST
-        返回 $访问POST %址% %体% %头%$
+        $A.切换POST %体%$
+    如果是:PUT
+        $A.切换PUT %体%$
+    如果是:PATCH
+        $A.切换PATCH %体%$
+    如果是:DELETE
+        $A.切换DELETE %体%$
 结束
-$访问方法 %法% %址% %体% %头%$
+$A.发送$
+$A.内容$
 
 // 无正文写请求：<方法> <路径>。
 [函数:Discord]写 法 径
-域:$Discord.根$
-址:%域%%径%
-头:$Discord.头$
-$访问方法 %法% %址% 0 %头%$
+$Discord.请求 %法% %径% 0$
 
 // 沙箱记录出站文本。
 [函数:Discord]沙箱记文本 文
@@ -145,7 +147,11 @@ $调试日志 %节% 发送响应 %回%$
     如果尾
     返回 $Discord.沙箱记文本 %记%$
 如果尾
-嵌:$JSON设置 {} image url %图%$
+嵌:@{
+    image:@{
+        url::%图%
+    }
+}
 如果:%文%!=
     嵌.description:%文%
 如果尾
@@ -234,10 +240,13 @@ $Discord.请求 GET %径% 0$
 如果:%沙%==true
     返回
 如果尾
-体:$JSON设置 {} communication_disabled_until null$
+期:null
 如果:%至%!=&&%至%!=0
-    体.communication_disabled_until:%至%
+    期:%至%
 如果尾
+体:@{
+    communication_disabled_until:%期%
+}
 径:/guilds/%会%/members/%人%
 忽:$Discord.请求 PATCH %径% %体%$
 
@@ -342,8 +351,10 @@ $Discord.请求 GET /applications/@me 0$
 如果:%沙%==true
     返回 $Discord.沙箱记文本 %文%$
 如果尾
-包:$JSON设置 {} content %文%$
-包.components:%组%
+包:@{
+    content::%文%
+    components:%组%
+}
 径:/channels/%道%/messages
 回:$Discord.请求 POST %径% %包%$
 $调试日志 %节% 发送组件 %回%$

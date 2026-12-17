@@ -24,11 +24,13 @@ Op:
 robot:
 Robot:
 data:
-discord当前频道:
-discord当前服务器:
-discord当前消息:
-discord当前用户:
-discord当前节:
+discord:@{
+    当前频道:
+    当前服务器:
+    当前消息:
+    当前用户:
+    当前节:
+}
 
 // 会话入口：客户端 WS 按 `%事件%` 回调（连接成功 / 断开连接 / 心跳 / 心跳间隔 / 消息）。
 [函数]会话 报文
@@ -36,15 +38,11 @@ discord当前节:
 匹配:%事件%
     如果是:连接成功
         $会话重置$
-        $状态存 连接::%节% 0$
-        $状态存 序号::%节% 0$
-        $状态存 就绪::%节% 0$
+        $清连接状态 %节%$
         $调试日志 %节% 网关已连接，等待 HELLO$
         返回
     如果是:断开连接
-        $状态存 连接::%节% 0$
-        $状态存 序号::%节% 0$
-        $状态存 就绪::%节% 0$
+        $清连接状态 %节%$
         错文:%报文%
         如果:%错文%==
             错文:网关已断开
@@ -153,14 +151,11 @@ D:new $Discord %节%$
 [函数]心跳包 节
 序:$状态取 序号::%节%$
 $调试日志 %节% 发送心跳 序=%序%$
-拍:$JSON设置 {} op 1$
-如果:%序%==0
-    拍.d:null
-否则如果:%序%==
-    拍.d:null
-否则如果:%序%==null
-    拍.d:null
-否则
+拍:@{
+    op:1
+    d:null
+}
+如果:%序%!=&&%序%!=0&&%序%!=null
     拍.d:%序%
 如果尾
 %拍%
@@ -188,27 +183,31 @@ $状态存 就绪::%节% 1$
     返回 $错误日志 %节% 未配置令牌，等待补全后重载$
 如果尾
 意:$网关意向 %节%$
-体:$JSON设置 {} token %牌%$
-体.intents:%意%
-体.properties.os:linux
-体.properties.browser:nebula
-体.properties.device:nebula
-体.presence.status:online
-体.presence.activities:[]
-体.presence.since:null
-体.presence.afk:false
-拍:$JSON设置 {} op 2$
-拍.d:%体%
-%拍%
+体:@{
+    token::%牌%
+    intents:%意%
+    properties:@{
+        os::linux
+        browser::nebula
+        device::nebula
+    }
+    presence:@{
+        status::online
+        activities:[]
+        since:null
+        afk:false
+    }
+}
+@{
+    op:2
+    d:%体%
+}
 
 // READY：记录 Bot 身份并回报在线。
 [函数]就绪 数 节
 $调试日志 %节% 就绪事件 用户=%数.user.username%$
 名:%数.user.global_name%
-如果:%名%==null
-    名:%数.user.username%
-如果尾
-如果:%名%==
+如果:%名%==||%名%==null
     名:%数.user.username%
 如果尾
 号:%数.user.id%
@@ -229,12 +228,10 @@ $打印 %节% 已上线 %名% (%号%)$
 
 // 处理消息：过滤机器人与空正文，注入变量后跑用户词库。
 [函数]处理消息 数 节
-器:%数.author.bot%
-如果:%器%==true
+如果:%数.author.bot%==true
     返回
 如果尾
-钩:%数.webhook_id%
-如果:%钩%!=
+如果:%数.webhook_id%!=
     返回
 如果尾
 文:%数.content%
@@ -251,10 +248,7 @@ $打印 %节% 已上线 %名% (%号%)$
 如果尾
 人:%数.author.id%
 昵:%数.author.global_name%
-如果:%昵%==null
-    昵:%数.author.username%
-如果尾
-如果:%昵%==
+如果:%昵%==||%昵%==null
     昵:%数.author.username%
 如果尾
 号:%数.id%
@@ -271,30 +265,35 @@ Op:MESSAGE_CREATE
 robot:$状态取 机器人号::%节%$
 Robot:%robot%
 data:%数%
-discord当前频道:%道%
-discord当前服务器:%会%
-discord当前消息:%号%
-discord当前用户:%人%
-discord当前节:%节%
+discord:@{
+    当前频道::%道%
+    当前服务器::%会%
+    当前消息::%号%
+    当前用户::%人%
+    当前节::%节%
+}
 $状态存 回调节 %节%$
 $状态存 最近事件::%节% %时间戳%$
-上:$JSON设置 {} 来源 %来%$
-上.群号:"%群%"
-上.QQ:"%人%"
-上.qq:"%人%"
-上.昵称:%昵%
-上.主人:%主%
-上.MsgId:"%号%"
-上.Op:MESSAGE_CREATE
-上.robot:"%robot%"
-上.Robot:"%robot%"
-上.discord当前频道:"%道%"
-上.discord当前服务器:"%会%"
-上.discord当前消息:"%号%"
-上.discord当前用户:"%人%"
-上.discord当前节:"%节%"
-附:$JSON设置 {} data %数%$
-附.discord当前节:"%节%"
+上:@{
+    来源::%来%
+    群号::%群%
+    QQ::%人%
+    qq::%人%
+    昵称:%昵%
+    主人:%主%
+    MsgId::%号%
+    Op::MESSAGE_CREATE
+    robot::%robot%
+    Robot::%robot%
+    discord.当前频道::%道%
+    discord.当前服务器::%会%
+    discord.当前消息::%号%
+    discord.当前用户::%人%
+    discord.当前节::%节%
+}
+附:@{
+    data:%数%
+}
 $跑词库 %文% %上% %附% %道% %节%$
 
 // 网关模式：跑完把每一段发到当前频道。
@@ -302,9 +301,7 @@ $跑词库 %文% %上% %附% %道% %节%$
 总:$跑用户词库 %文% %上% %附% true %f% %节%$
 总长:$JSON长度 %总%$
 k:0
-机键:$机器人键 %节%$
-表:$实例表$
-机:$字典读 %表% %机键%$
+机:$机器人实例 %节%$
 条件循环:%k%<%总长%
     段:$JSON解析 %总% %k%$
     k+:1

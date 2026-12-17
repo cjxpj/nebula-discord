@@ -2,7 +2,7 @@
 
 两种接入方式二选一：网关长连接收普通消息，或 HTTP 回调（interactions）收斜杠命令；两者都执行用户词库。
 
-- 版本：3.3.0
+- 版本：3.3.2
 - 适配版本：6（引擎词库 API 代次；不一致会提示更新库或引擎）
 - 地址：`github.com/cjxpj/nebula-discord`
 
@@ -30,6 +30,7 @@ Discord:
   网关意向: 37377
   网关地址: wss://gateway.discord.gg/?v=10&encoding=json
   接口地址: https://discord.com/api/v10
+  代理: http://127.0.0.1:7890
   心跳间隔: 41250
   调试打印: false
   备注: 主账号
@@ -54,12 +55,13 @@ Discord2:
 | `回调路径` | HTTP 回调路径，`Discord` 缺省 `/discord/interactions`，其余节缺省 `/discord/<节名小写>`；多开时请保证各账号路径不同 |
 | `网关意向` | intents 位，缺省 `37377`（GUILDS + GUILD_MESSAGES + DIRECT_MESSAGES + MESSAGE_CONTENT），仅 ws |
 | `网关地址` | 自定义网关，缺省 `wss://gateway.discord.gg/?v=10&encoding=json`，仅 ws |
-| `接口地址` | REST 根，缺省 `https://discord.com/api/v10`；走代理或自建网关时改这里 |
+| `接口地址` | REST 根，缺省 `https://discord.com/api/v10`；自建网关时改这里 |
+| `代理` | 本账号专用代理（网关长连接与 REST 共用），如 `http://127.0.0.1:7890`；留空跟随全局 `HTTP_PROXY`，写 `直连` / `off` 强制直连 |
 | `心跳间隔` | 初始心跳毫秒数，缺省 `41250`（HELLO 下发的间隔会覆盖它），仅 ws |
 | `调试打印` | 明细日志开关 |
 | `备注` | 面板卡片显示名，可留空 |
 
-面板保存配置后按节即时重载：只改动备注/词库等非连接项不会打断该账号连接；修改令牌、接入方式、回调路径或启用开关会即时生效。账号相关的全局变量 `%discord当前节%` 在执行账号词库时自动注入，裸名函数（`$发送` / `$回复` …）自动使用当前账号的实例。
+面板保存配置后按节即时重载：只改动备注/词库等非连接项不会打断该账号连接；修改令牌、接入方式、回调路径或启用开关会即时生效。账号相关的全局变量 `%discord.当前节%` 在执行账号词库时自动注入，裸名函数（`$发送` / `$回复` …）自动使用当前账号的实例。
 
 ### 两种接入方式
 
@@ -141,10 +143,10 @@ HTTP 回调目前实现：`PING` 回 `{"type":1}`；`APPLICATION_COMMAND` **先�
 %Op%                // 固定 MESSAGE_CREATE
 %robot% %Robot%     // Bot 自身 ID
 %data%              // MESSAGE_CREATE 的 d 原文
-%discord当前频道%   // 频道 ID（回复目标）
-%discord当前服务器% // 服务器 ID，私聊为空
-%discord当前消息%   // 消息 ID
-%discord当前用户%   // 用户 ID
+%discord.当前频道%   // 频道 ID（回复目标）
+%discord.当前服务器% // 服务器 ID，私聊为空
+%discord.当前消息%   // 消息 ID
+%discord.当前用户%   // 用户 ID
 ```
 
 ## 主动发送
@@ -152,14 +154,14 @@ HTTP 回调目前实现：`PING` 回 `{"type":1}`；`APPLICATION_COMMAND` **先�
 分发链路用 `$创建执行 独立$` 跑账号词库，用装饰器把 `接口` 子包里带 `@$机器人函数$` 的函数指针收进 `f`，再 `$执.注入函数 %f%$` 整表注入，因此直接按裸名调用、不用建实例（裸名函数与分发链路、面板共用 `状态.n` 实例表里的同一个实例，`$机器人键$` 惰性补建）；文本可含空格：
 
 ```n
-$发送 %discord当前频道% 你好$
-$回复 %discord当前频道% %MsgId% 引用回复$
-$发送图片 %discord当前频道% https://example.com/a.png 说明文字$
-$撤回 %discord当前频道% %MsgId%$
-$表情回应 %discord当前频道% %MsgId% 名称:id$
-$输入中 %discord当前频道%$
-$频道信息 %discord当前频道%$
-$成员 %discord当前服务器% %QQ%$
+$发送 %discord.当前频道% 你好$
+$回复 %discord.当前频道% %MsgId% 引用回复$
+$发送图片 %discord.当前频道% https://example.com/a.png 说明文字$
+$撤回 %discord.当前频道% %MsgId%$
+$表情回应 %discord.当前频道% %MsgId% 名称:id$
+$输入中 %discord.当前频道%$
+$频道信息 %discord.当前频道%$
+$成员 %discord.当前服务器% %QQ%$
 $IMG 1$
 ```
 

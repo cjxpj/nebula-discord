@@ -134,6 +134,10 @@
         </div>
         <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
       </div>
+      <div class="field full"><label>代理</label>
+        <input id="f_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
+        <div class="hint">仅对本账号生效：网关长连接与 REST 请求都走这里配置的代理。</div>
+      </div>
     </div>
     <div class="sec-title">高级设置</div>
     <div class="grid">
@@ -247,6 +251,7 @@
       intents: c.intents || '37377',
       gateway: c.gateway || '',
       api: c.api || '',
+      proxy: c.proxy || '',
       heartbeat: Number(c.heartbeat) || 41250,
       debug: Boolean(c.debug),
       remark: c.remark || '',
@@ -300,7 +305,7 @@
       open: inst.open, dic: inst.dic, mode: inst.mode, token: inst.token,
       appid: inst.appid, publickey: inst.publickey, path: inst.path,
       intents: String(inst.intents || '37377'), gateway: inst.gateway || '',
-      api: inst.api || '', heartbeat: Number(inst.heartbeat) || 41250,
+      api: inst.api || '', proxy: inst.proxy || '', heartbeat: Number(inst.heartbeat) || 41250,
       debug: inst.debug, remark: inst.remark || '',
     }
   }
@@ -352,7 +357,7 @@
     dialogOpen = true
     editingSection = inst ? inst.section : 'Discord'
     $('dlgTitle').textContent = mode === 'add' ? '添加' : `编辑配置 - ${inst ? titleOf(inst) : ''}`
-    const f = inst || { dic: '', mode: 'ws', appid: '', token: '', publickey: '', path: '', intents: '37377', gateway: '', api: '', heartbeat: 41250, debug: false, remark: '' }
+    const f = inst || { dic: '', mode: 'ws', appid: '', token: '', publickey: '', path: '', intents: '37377', gateway: '', api: '', proxy: '', heartbeat: 41250, debug: false, remark: '' }
     $('f_remark').value = f.remark || ''
     $('f_dic').value = f.dic || ''
     document.querySelectorAll('input[name="f_mode"]').forEach((r) => { r.checked = r.value === (f.mode === 'http' ? 'http' : 'ws') })
@@ -364,6 +369,7 @@
     $('f_heartbeat').value = Number(f.heartbeat) || 41250
     $('f_gateway').value = f.gateway || ''
     $('f_api').value = f.api || ''
+    $('f_proxy').value = f.proxy || ''
     $('f_debug').checked = Boolean(f.debug)
     syncCallbackUrl()
     $('mask').classList.add('show')
@@ -385,6 +391,7 @@
       heartbeat: Number($('f_heartbeat').value) || 41250,
       gateway: $('f_gateway').value.trim(),
       api: $('f_api').value.trim(),
+      proxy: $('f_proxy').value.trim(),
       debug: $('f_debug').checked,
     }
   }
