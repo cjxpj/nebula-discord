@@ -59,7 +59,7 @@ $上线 %节%$
 隔:$读配置 private/system/config/discord.yaml %节%.心跳间隔 41250$
 调:$读配置 private/system/config/discord.yaml %节%.调试打印 false$
 调开:$是真 %调%$
-代:$读配置 private/system/config/discord.yaml %节%.代理$
+代:$代理 %节%$
 $状态存 调试::%节% %调开%$
 参:%方%|%牌%|%址%|%意%|%隔%|%代%
 旧:$状态取 连接参数::%节%$
@@ -90,6 +90,7 @@ $状态存 调试::%节% %调开%$
     如果:%目标%==||%节%==%目标%
         开:$应用账号项 %节%$
         忽:$机.注册 discord %节% %开% %库目录%/main.n$
+        $恢复身份 %节%$
         如果:%开%!=true
             $状态存 连接::%节% 0$
             $机.状态 discord %节% false$
