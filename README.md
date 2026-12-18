@@ -2,7 +2,7 @@
 
 两种接入方式二选一：网关长连接收普通消息，或 HTTP 回调（interactions）收斜杠命令；两者都执行用户词库。
 
-- 版本：3.3.8
+- 版本：3.3.12
 - 适配版本：6（引擎词库 API 代次；不一致会提示更新库或引擎）
 - 地址：`github.com/cjxpj/nebula-discord`
 
@@ -12,7 +12,7 @@
 $引入 discord机器人$
 ```
 
-像 QQ官方机器人 一样支持多开：`[f]初始化` 按配置节（`Discord` / `Discord2` / `Discord3` …）逐个启用账号，每个账号独立 WS / HTTP 回调 / 词库 / 状态 / 面板实例；面板「Discord」配置页以卡片列表管理，可添加、编辑、删除、单独启停和机器人测试。
+像 QQ官方机器人 一样支持多开：`[f]初始化` 按配置节（`Discord` / `Discord2` / `Discord3` …）逐个启用账号，每个账号独立 WS / HTTP 回调 / 词库 / 状态 / 面板实例；面板「Discord」配置页以卡片列表管理，可添加、编辑、删除、单独启停、机器人测试，卡片上的「添加服务器」链接按 APPID 直接生成邀请授权链接。
 
 ## 配置
 
@@ -58,7 +58,7 @@ Discord2:
 | `网关意向` | intents 位，缺省 `37377`（GUILDS + GUILD_MESSAGES + DIRECT_MESSAGES + MESSAGE_CONTENT），仅 ws |
 | `网关地址` | 自定义网关，缺省 `wss://gateway.discord.gg/?v=10&encoding=json`，仅 ws |
 | `接口地址` | REST 根，缺省 `https://discord.com/api/v10`；自建网关时改这里 |
-| `代理` | 本账号专用代理（网关长连接与 REST 共用），如 `http://127.0.0.1:7890`；留空回退 `discord.yaml` 顶层全局 `代理`，都留空跟随全局 `HTTP_PROXY`，写 `直连` / `off` 强制直连 |
+| `代理` | 本账号专用代理（网关长连接与 REST 共用），如 `http://127.0.0.1:7890`；留空回退 `discord.yaml` 顶层全局 `代理`（面板顶部「设置代理」按钮配置），都留空跟随全局 `HTTP_PROXY`，写 `直连` / `off` 强制直连 |
 | `心跳间隔` | 初始心跳毫秒数，缺省 `41250`（HELLO 下发的间隔会覆盖它），仅 ws |
 | `调试打印` | 明细日志开关 |
 | `备注` | 面板卡片显示名，可留空 |

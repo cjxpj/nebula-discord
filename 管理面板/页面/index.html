@@ -50,6 +50,7 @@
   .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
   .status.on .dot{animation:pulse 1.8s ease-out infinite}
   .ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .ops a.btn{text-decoration:none}
   .ops .sw{margin-left:auto}
   .sw{position:relative;display:inline-flex;cursor:pointer;user-select:none;flex:none}
   .sw input{position:absolute;opacity:0;width:0;height:0}
@@ -69,6 +70,11 @@
   .dialog h3{margin:0 0 14px;font-size:16px}
   .sec-title{margin:16px 0 10px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.3px;display:flex;align-items:center;gap:7px}
   .sec-title::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
+  .adv>summary{list-style:none;cursor:pointer;user-select:none}
+  .adv>summary::-webkit-details-marker{display:none}
+  .adv>summary::after{content:"展开";margin-left:auto;font-size:12px;font-weight:400;color:var(--nb-muted)}
+  .adv[open]>summary::after{content:"收起"}
+  .hidden{display:none!important}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
   .field{display:flex;flex-direction:column;gap:5px;min-width:0}
   .field.full{grid-column:1/-1}
@@ -98,6 +104,7 @@
 <div class="shell">
   <div class="head">
     <div class="tools">
+      <button id="proxyBtn" class="btn" type="button">设置代理</button>
       <button id="refresh" class="btn" type="button">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
         刷新
@@ -110,6 +117,12 @@
 <div id="mask" class="mask">
   <div class="dialog">
     <h3 id="dlgTitle">编辑配置</h3>
+    <div class="sec-title">连接配置</div>
+    <div class="grid">
+      <div class="field full"><label>APPID</label><input id="f_appid" type="text" placeholder="Application ID"></div>
+      <div class="field full"><label>令牌</label><input id="f_token" type="password" autocomplete="off" placeholder="Bot Token"></div>
+      <div class="field full http-only"><label>公钥</label><input id="f_publickey" type="text" placeholder="HTTP 回调验签用（64 位十六进制）"></div>
+    </div>
     <div class="sec-title">基础信息</div>
     <div class="grid">
       <div class="field full"><label>备注名</label><input id="f_remark" type="text" placeholder="可选，留空时显示 APPID，上线后显示机器人名字"></div>
@@ -120,39 +133,47 @@
           <label><input type="radio" name="f_mode" value="http"> HTTP 回调</label>
         </div>
       </div>
-    </div>
-    <div class="sec-title">连接配置</div>
-    <div class="grid">
-      <div class="field"><label>APPID</label><input id="f_appid" type="text" placeholder="Application ID"></div>
-      <div class="field"><label>令牌</label><input id="f_token" type="password" autocomplete="off" placeholder="Bot Token"></div>
-      <div class="field"><label>公钥</label><input id="f_publickey" type="text" placeholder="HTTP 回调验签用（64 位十六进制）"></div>
-      <div class="field"><label>回调路径</label><input id="f_path" type="text" placeholder="/discord/interactions"></div>
-      <div class="field full"><label>回调地址</label>
+      <div class="field http-only"><label>回调路径</label><input id="f_path" type="text" placeholder="/discord/interactions"></div>
+      <div class="field full http-only"><label>回调地址</label>
         <div class="inline">
           <input id="f_callbackUrl" type="text" readonly placeholder="填写回调路径后自动生成">
           <button id="copyCallback" class="btn small" type="button">复制</button>
         </div>
         <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
       </div>
-      <div class="field full"><label>代理</label>
-        <input id="f_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
-        <div class="hint">仅对本账号生效：网关长连接与 REST 请求都走这里配置的代理。</div>
+    </div>
+    <details id="advBox" class="adv">
+      <summary class="sec-title">高级设置</summary>
+      <div class="grid">
+        <div class="field"><label>网关意向</label><input id="f_intents" type="text" placeholder="37377"></div>
+        <div class="field"><label>心跳间隔（毫秒）</label><input id="f_heartbeat" type="number" placeholder="41250"></div>
+        <div class="field full"><label>网关地址</label><input id="f_gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
+        <div class="field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://discord.com/api/v10"></div>
+        <div class="field full"><label>代理</label>
+          <input id="f_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
+          <div class="hint">仅对本账号生效：网关长连接与 REST 请求都走这里配置的代理。</div>
+        </div>
+        <div class="field"><label>调试打印</label><div class="ctrl"><label class="sw"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
       </div>
-    </div>
-    <div class="sec-title">高级设置</div>
-    <div class="grid">
-      <div class="field"><label>网关意向</label><input id="f_intents" type="text" placeholder="37377"></div>
-      <div class="field"><label>心跳间隔（毫秒）</label><input id="f_heartbeat" type="number" placeholder="41250"></div>
-      <div class="field full"><label>网关地址</label><input id="f_gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
-      <div class="field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://discord.com/api/v10"></div>
-    </div>
-    <div class="sec-title">功能开关</div>
-    <div class="grid">
-      <div class="field"><label>调试打印</label><div class="ctrl"><label class="sw"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
-    </div>
+    </details>
     <div class="dialog-foot">
       <button id="cancel" class="btn" type="button">取消</button>
       <button id="confirm" class="btn primary" type="button">确定</button>
+    </div>
+  </div>
+</div>
+<div id="proxyMask" class="mask">
+  <div class="dialog">
+    <h3>设置代理</h3>
+    <div class="grid">
+      <div class="field full"><label>Discord 全局代理</label>
+        <input id="p_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
+        <div class="hint">所有未在「编辑配置」里单独填写代理的账号共用此代理；保存后立即重载全部账号。</div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button id="proxyCancel" class="btn" type="button">取消</button>
+      <button id="proxyConfirm" class="btn primary" type="button">确定</button>
     </div>
   </div>
 </div>
@@ -175,6 +196,9 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   }
   function titleOf(inst) { return inst.remark || inst.appid || `实例 ${inst.section}` }
+  function inviteUrl(appid) {
+    return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(appid)}&permissions=1099511721026&scope=bot%20applications.commands`
+  }
   function defaultPath(section) {
     if (!section || section === 'Discord') return '/discord/interactions'
     return '/discord/' + String(section).toLowerCase()
@@ -202,6 +226,7 @@
   let dialogMode = 'edit'
   let editingSection = ''
   let dialogOpen = false
+  let proxyDialogOpen = false
   function render() {
     const list = $('list')
     if (loadFailed) {
@@ -219,6 +244,9 @@
         : esc((name || '?').slice(0, 1))
       const sub = inst.bot_name ? `<div class="inst-sub">${esc(inst.remark || inst.appid || inst.section)}</div>` : ''
       const delay = Math.min(idx, 10) * 45 + 60
+      const invite = inst.appid
+        ? `<a class="btn small" href="${esc(inviteUrl(inst.appid))}" target="_blank" rel="noopener">添加服务器</a>`
+        : '<button class="btn small" data-act="invite">添加服务器</button>'
       return `<div class="inst ${inst.open ? '' : 'off'}" data-idx="${idx}" style="animation-delay:${delay}ms">
         <div class="inst-head">
           <div class="avatar">${avatar}</div>
@@ -231,6 +259,7 @@
         <div class="ops">
           <button class="btn small" data-act="edit">编辑配置</button>
           <button class="btn small" data-act="sandbox">机器人测试</button>
+          ${invite}
           <button class="btn small danger" data-act="del">删除</button>
           <label class="sw"><input type="checkbox" data-act="open" ${inst.open ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
         </div>
@@ -277,7 +306,7 @@
     }
   }
   async function refreshStatus() {
-    if (loadFailed || dialogOpen) return
+    if (loadFailed || dialogOpen || proxyDialogOpen) return
     try {
       const data = await api({ type: 'get_discord_list' })
       const bySection = {}
@@ -347,6 +376,10 @@
     const m = document.querySelector('input[name="f_mode"]:checked')
     return m ? m.value : 'ws'
   }
+  function syncModeFields() {
+    const http = currentMode() === 'http'
+    document.querySelectorAll('.http-only').forEach((el) => el.classList.toggle('hidden', !http))
+  }
   function syncCallbackUrl() {
     const path = ($('f_path').value || '').trim() || defaultPath(editingSection)
     const p = path.startsWith('/') ? path : '/' + path
@@ -371,6 +404,8 @@
     $('f_api').value = f.api || ''
     $('f_proxy').value = f.proxy || ''
     $('f_debug').checked = Boolean(f.debug)
+    $('advBox').open = false
+    syncModeFields()
     syncCallbackUrl()
     $('mask').classList.add('show')
   }
@@ -426,6 +461,35 @@
       btn.disabled = false
     }
   }
+  async function openProxyDialog() {
+    try {
+      const data = await api({ type: 'get_discord_proxy' })
+      $('p_proxy').value = (data && data.proxy) || ''
+      proxyDialogOpen = true
+      $('proxyMask').classList.add('show')
+    } catch (e) {
+      toast('获取代理配置失败：' + (e?.message || e), true)
+    }
+  }
+  function closeProxyDialog() {
+    proxyDialogOpen = false
+    $('proxyMask').classList.remove('show')
+  }
+  async function confirmProxyDialog() {
+    const proxy = ($('p_proxy').value || '').trim()
+    const btn = $('proxyConfirm')
+    btn.disabled = true
+    try {
+      await api({ type: 'save_discord_proxy', data: { proxy } })
+      toast(proxy ? '全局代理已保存' : '全局代理已清除')
+      closeProxyDialog()
+      await loadConfig()
+    } catch (e) {
+      toast('保存代理失败：' + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+    }
+  }
   $('list').onclick = async (ev) => {
     const card = ev.target.closest('.inst')
     if (!card) return
@@ -433,6 +497,7 @@
     const inst = instances[idx]
     const act = ev.target.dataset.act
     if (act === 'edit') openDialog('edit', inst)
+    else if (act === 'invite') toast('请先在编辑配置里填写 APPID 并保存', true)
     else if (act === 'sandbox') {
       const dic = (inst.dic || '').trim()
       if (!dic) return toast('请先填写词库路径', true)
@@ -469,6 +534,10 @@
     const section = 'Discord' + suffix
     openDialog('add', { section, dic: `private/bot/discord${suffix}`, mode: 'ws', path: defaultPath(section), intents: '37377', heartbeat: 41250 })
   }
+  $('proxyBtn').onclick = openProxyDialog
+  $('proxyCancel').onclick = closeProxyDialog
+  $('proxyConfirm').onclick = confirmProxyDialog
+  $('proxyMask').onclick = (ev) => { if (ev.target === $('proxyMask')) closeProxyDialog() }
   $('refresh').onclick = loadConfig
   $('cancel').onclick = closeDialog
   $('confirm').onclick = confirmDialog
@@ -480,11 +549,7 @@
     try { await navigator.clipboard.writeText(val); toast('回调地址已复制') } catch (e) { toast('复制失败，请手动选择复制', true) }
   }
   document.querySelectorAll('input[name="f_mode"]').forEach((r) => {
-    r.onchange = () => {
-      const http = currentMode() === 'http'
-      $('f_path').parentElement.classList.toggle('hidden', false)
-      $('f_publickey').placeholder = http ? 'HTTP 回调必填：64 位十六进制公钥' : 'HTTP 回调验签用（可留空）'
-    }
+    r.onchange = syncModeFields
   })
   await loadConfig()
   setInterval(refreshStatus, 5000)
