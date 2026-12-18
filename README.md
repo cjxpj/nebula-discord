@@ -2,7 +2,7 @@
 
 两种接入方式二选一：网关长连接收普通消息，或 HTTP 回调（interactions）收斜杠命令；两者都执行用户词库。
 
-- 版本：3.3.7
+- 版本：3.3.8
 - 适配版本：6（引擎词库 API 代次；不一致会提示更新库或引擎）
 - 地址：`github.com/cjxpj/nebula-discord`
 
@@ -15,6 +15,8 @@ $引入 discord机器人$
 像 QQ官方机器人 一样支持多开：`[f]初始化` 按配置节（`Discord` / `Discord2` / `Discord3` …）逐个启用账号，每个账号独立 WS / HTTP 回调 / 词库 / 状态 / 面板实例；面板「Discord」配置页以卡片列表管理，可添加、编辑、删除、单独启停和机器人测试。
 
 ## 配置
+
+首次部署（开发者后台登录、创建应用、获取 APPID / Token / 公钥、邀请机器人、词库触发排查）见 [部署教程](管理面板/文档/部署.md)。
 
 `private/system/config/discord.yaml` 按账号节分组（节名默认 `Discord`，续增 `Discord2`、`Discord3` …）：
 
