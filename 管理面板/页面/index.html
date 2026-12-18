@@ -370,7 +370,10 @@
     if (!ok) {
       inst.open = !checked
       render()
-    } else render()
+      return
+    }
+    if (!checked) inst.connected = false
+    render()
   }
   function currentMode() {
     const m = document.querySelector('input[name="f_mode"]:checked')
@@ -452,6 +455,7 @@
         Object.assign(inst, f)
         const ok = await saveInstance(inst, false)
         if (!ok) return
+        if (!inst.open) inst.connected = false
         render()
       }
       closeDialog()
