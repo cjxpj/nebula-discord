@@ -329,29 +329,56 @@ $机.状态 discord %节% false %名% %像%$
 // 账号生效代理：优先账号节 `代理`，留空回退 discord.yaml 顶层全局 `代理`。
 [函数]代理 节=
 节:$规范节 %节%$
-代:$读配置 private/system/config/discord.yaml %节%.代理$
-如果:%代%==
-    代:$读配置 private/system/config/discord.yaml 代理$
+整:$读配置 private/system/config/discord.yaml$
+代:
+如果:%整%!=
+    节配:$JSON解析 %整% %节%$
+    代:%节配.代理%
+    代:$去除左右 %代%$
+    如果:%代%==
+        代:%整.代理%
+    如果尾
 如果尾
 $去除左右 %代%$
 
 // 启动网关连接：启用且配了令牌才连；自动重连、41250ms 心跳（Discord 默认间隔）。
 [函数]启动WS 节=
 节:$规范节 %节%$
-开:$读配置 private/system/config/discord.yaml %节%.启用 false$
+整:$读配置 private/system/config/discord.yaml$
+如果:%整%==
+    整:{}
+如果尾
+节配:$JSON解析 %整% %节%$
+开:%节配.启用%
+如果:%开%==
+    开:false
+如果尾
 如果:%开%!=true
     返回
 如果尾
-牌:$连接令牌 %节%$
+牌:%节配.令牌%
 如果:%牌%==
     返回 $错误日志 %节% 未配置令牌，跳过连接$
 如果尾
-址:$网关地址 %节%$
-隔:$读配置 private/system/config/discord.yaml %节%.心跳间隔 41250$
-调:$读配置 private/system/config/discord.yaml %节%.调试打印 false$
+址:%节配.网关地址%
+如果:%址%==
+    址:wss://gateway.discord.gg/?v=10&encoding=json
+如果尾
+隔:%节配.心跳间隔%
+如果:%隔%==
+    隔:41250
+如果尾
+调:%节配.调试打印%
+如果:%调%==
+    调:false
+如果尾
 调开:$是真 %调%$
 $状态存 调试::%节% %调开%$
-代:$代理 %节%$
+代:%节配.代理%
+如果:%代%==
+    代:%整.代理%
+如果尾
+代:$去除左右 %代%$
 $调试日志 %节% WS 连接 %址% 心跳=%隔%$
 W:$WS连接 %址% true %隔%$
 如果:%代%!=

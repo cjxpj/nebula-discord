@@ -4,80 +4,80 @@
 <div class="shell">
   <div class="head">
     <div class="tools">
-      <button id="proxyBtn" class="btn" type="button">设置代理</button>
-      <button id="refresh" class="btn" type="button">
+      <button id="proxyBtn" class="nb-btn" type="button">设置代理</button>
+      <button id="refresh" class="nb-btn" type="button">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
         刷新
       </button>
-      <button id="add" class="btn primary" type="button">添加</button>
+      <button id="add" class="nb-btn nb-btn-primary" type="button">添加</button>
     </div>
   </div>
   <div id="list" class="list"></div>
 </div>
 <div id="mask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3 id="dlgTitle">编辑配置</h3>
     <div class="sec-title">连接配置</div>
     <div class="grid">
-      <div class="field full"><label>APPID</label><input id="f_appid" type="text" placeholder="Application ID"></div>
-      <div class="field full"><label>令牌</label><input id="f_token" type="password" autocomplete="off" placeholder="Bot Token"></div>
-      <div class="field full http-only"><label>公钥</label><input id="f_publickey" type="text" placeholder="HTTP 回调验签用（64 位十六进制）"></div>
+      <div class="nb-field full"><label>APPID</label><input id="f_appid" type="text" placeholder="Application ID"></div>
+      <div class="nb-field full"><label>令牌</label><input id="f_token" type="password" autocomplete="off" placeholder="Bot Token"></div>
+      <div class="nb-field full http-only"><label>公钥</label><input id="f_publickey" type="text" placeholder="HTTP 回调验签用（64 位十六进制）"></div>
     </div>
     <div class="sec-title">基础信息</div>
     <div class="grid">
-      <div class="field full"><label>备注名</label><input id="f_remark" type="text" placeholder="可选，留空时显示 APPID，上线后显示机器人名字"></div>
-      <div class="field"><label>词库</label><input id="f_dic" type="text" placeholder="例如 private/bot/discord"></div>
-      <div class="field"><label>接入方式</label>
+      <div class="nb-field full"><label>备注名</label><input id="f_remark" type="text" placeholder="可选，留空时显示 APPID，上线后显示机器人名字"></div>
+      <div class="nb-field"><label>词库</label><input id="f_dic" type="text" placeholder="例如 private/bot/discord"></div>
+      <div class="nb-field"><label>接入方式</label>
         <div class="modes">
           <label><input type="radio" name="f_mode" value="ws"> 网关长连接（WS）</label>
           <label><input type="radio" name="f_mode" value="http"> HTTP 回调</label>
         </div>
       </div>
-      <div class="field http-only"><label>回调路径</label><input id="f_path" type="text" placeholder="/discord/interactions"></div>
-      <div class="field full http-only"><label>回调地址</label>
+      <div class="nb-field http-only"><label>回调路径</label><input id="f_path" type="text" placeholder="/discord/interactions"></div>
+      <div class="nb-field full http-only"><label>回调地址</label>
         <div class="inline">
           <input id="f_callbackUrl" type="text" readonly placeholder="填写回调路径后自动生成">
-          <button id="copyCallback" class="btn small" type="button">复制</button>
+          <button id="copyCallback" class="nb-btn nb-btn-small" type="button">复制</button>
         </div>
-        <div class="hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
+        <div class="nb-hint">填到开发者后台 Interactions Endpoint URL；必须是可公网访问的 HTTPS 地址。</div>
       </div>
     </div>
     <details id="advBox" class="adv">
       <summary class="sec-title">高级设置</summary>
       <div class="grid">
-        <div class="field"><label>网关意向</label><input id="f_intents" type="text" placeholder="37377"></div>
-        <div class="field"><label>心跳间隔（毫秒）</label><input id="f_heartbeat" type="number" placeholder="41250"></div>
-        <div class="field full"><label>网关地址</label><input id="f_gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
-        <div class="field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://discord.com/api/v10"></div>
-        <div class="field full"><label>代理</label>
+        <div class="nb-field"><label>网关意向</label><input id="f_intents" type="text" placeholder="37377"></div>
+        <div class="nb-field"><label>心跳间隔（毫秒）</label><input id="f_heartbeat" type="number" placeholder="41250"></div>
+        <div class="nb-field full"><label>网关地址</label><input id="f_gateway" type="text" placeholder="wss://gateway.discord.gg/?v=10&encoding=json"></div>
+        <div class="nb-field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://discord.com/api/v10"></div>
+        <div class="nb-field full"><label>代理</label>
           <input id="f_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
-          <div class="hint">仅对本账号生效：网关长连接与 REST 请求都走这里配置的代理。</div>
+          <div class="nb-hint">仅对本账号生效：网关长连接与 REST 请求都走这里配置的代理。</div>
         </div>
-        <div class="field"><label>调试打印</label><div class="ctrl"><label class="sw"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
+        <div class="nb-field"><label>调试打印</label><div class="ctrl"><label class="nb-switch"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
       </div>
     </details>
-    <div class="dialog-foot">
-      <button id="cancel" class="btn" type="button">取消</button>
-      <button id="confirm" class="btn primary" type="button">确定</button>
+    <div class="nb-dialog-foot">
+      <button id="cancel" class="nb-btn" type="button">取消</button>
+      <button id="confirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
 <div id="proxyMask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3>设置代理</h3>
     <div class="grid">
-      <div class="field full"><label>Discord 全局代理</label>
+      <div class="nb-field full"><label>Discord 全局代理</label>
         <input id="p_proxy" type="text" placeholder="如 http://127.0.0.1:7890；留空跟随全局，直连=不使用代理">
-        <div class="hint">所有未在「编辑配置」里单独填写代理的账号共用此代理；保存后立即重载全部账号。</div>
+        <div class="nb-hint">所有未在「编辑配置」里单独填写代理的账号共用此代理；保存后立即重载全部账号。</div>
       </div>
     </div>
-    <div class="dialog-foot">
-      <button id="proxyCancel" class="btn" type="button">取消</button>
-      <button id="proxyConfirm" class="btn primary" type="button">确定</button>
+    <div class="nb-dialog-foot">
+      <button id="proxyCancel" class="nb-btn" type="button">取消</button>
+      <button id="proxyConfirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 <script>
 (async function () {
   const nebula = await window.__nebulaReady
@@ -87,7 +87,7 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
@@ -145,8 +145,8 @@
       const sub = inst.bot_name ? `<div class="inst-sub">${esc(inst.remark || inst.appid || inst.section)}</div>` : ''
       const delay = Math.min(idx, 10) * 45 + 60
       const invite = inst.appid
-        ? `<a class="btn small" href="${esc(inviteUrl(inst.appid))}" target="_blank" rel="noopener">添加服务器</a>`
-        : '<button class="btn small" data-act="invite">添加服务器</button>'
+        ? `<a class="nb-btn nb-btn-small" href="${esc(inviteUrl(inst.appid))}" target="_blank" rel="noopener">添加服务器</a>`
+        : '<button class="nb-btn nb-btn-small" data-act="invite">添加服务器</button>'
       return `<div class="inst ${inst.open ? '' : 'off'}" data-idx="${idx}" style="animation-delay:${delay}ms">
         <div class="inst-head">
           <div class="avatar">${avatar}</div>
@@ -157,11 +157,11 @@
           <span class="status ${connClass(inst)}"><span class="dot"></span>${connText(inst)}</span>
         </div>
         <div class="ops">
-          <button class="btn small" data-act="edit">编辑配置</button>
-          <button class="btn small" data-act="sandbox">机器人测试</button>
+          <button class="nb-btn nb-btn-small" data-act="edit">编辑配置</button>
+          <button class="nb-btn nb-btn-small" data-act="sandbox">机器人测试</button>
           ${invite}
-          <button class="btn small danger" data-act="del">删除</button>
-          <label class="sw"><input type="checkbox" data-act="open" ${inst.open ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+          <button class="nb-btn nb-btn-small nb-btn-danger" data-act="del">删除</button>
+          <label class="nb-switch"><input type="checkbox" data-act="open" ${inst.open ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
         </div>
       </div>`
     }).join('')
