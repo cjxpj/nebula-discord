@@ -137,9 +137,9 @@ QQ:%用%
 qq:%用%
 昵称:测试用户
 主人:null
-MsgId:100000000000000003
+MsgId::100000000000000003
 Op:MESSAGE_CREATE
-robot:100000000000000000
+robot::100000000000000000
 Robot:%robot%
 data:{}
 discord:@{
