@@ -18,6 +18,9 @@ error=?
 // 消息体：发送 / 编辑消息的 content 正文（接口子包直接引用）。
 [JSON]消息体
 content=?
+allowed_mentions:{}
+embeds=?
+message_reference:{}
 
 // 状态表文本：全局 JSON 表，跨 WS 读线程 / 心跳线程 / 面板共享。
 [函数]状态表文本
